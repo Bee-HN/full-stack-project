@@ -1,7 +1,7 @@
 ## Author 
 **Hoang Nguyen**
 
-This repository contain a full stack web applicaiton to demonstrate a full development life cycle of web application
+This repository contains a full-stack web application that demonstrates the complete software development lifecycle, from initial design and implementation to testing and deployment.
 
 ## Current Projects:
     . Object 1: Login Service
