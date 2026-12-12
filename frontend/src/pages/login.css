@@ -1,0 +1,89 @@
+
+.login-container {
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh;      
+  background-color: #f3f4f6;
+}
+
+.login-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px #040404;
+  gap: 12px;
+}
+
+.login-box input,
+.login-box select,
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+.login-box button {
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  background-color: #d3d3d3;
+}
+
+.login-box button:hover {
+  background-color: #b3b3b3;
+}
+
+.login-box button:disabled{
+  background-color: #636363;
+  cursor: not-allowed;
+}
+
+.login-box button:disabled:hover{
+  background-color: #636363;
+}
+
+.login-box a {
+  width: 100%;
+  text-decoration: none;
+}
+
+.login-box a button {
+  width: 100%;
+}
+
+.login-box .google-btn {
+  background-color: #db4437;
+}
+
+.login-box .google-btn:hover {
+  background-color: #c1351d;
+}
+
+.login-box .facebook-btn {
+  background-color: #4267b2; 
+}
+
+.login-box .facebook-btn:hover {
+  background-color: #365899;
+}
+
+.login-box hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 8px 0;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}

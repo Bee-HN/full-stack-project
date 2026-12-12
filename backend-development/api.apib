@@ -1,0 +1,182 @@
+FORMAT: 1A
+HOST: https://localhost:8080
+TITLE: REST API WITH CRUD Operations
+
+# Soccer REST API
+
+This API provides endpoints to manage soccer matches and users.  
+It supports JWT-based authentication for protected endpoints.
+
+# Group Matches
+
+## API Status [/api/status]
+
+### Check API Status [GET]
++ Response 200 (application/json)
+    + Body
+    ```json
+    {
+        "status": "OK"
+    }
+    ```
+
+## Matches Collection [/api/matches]
+
+### List All Matches [GET]
++ Response 200 (application/json)
+    + Body
+    ```json
+    [
+        {
+            "id": 123456,
+            "matchDate": "2025-09-14T19:30:00",
+            "homeTeam": "Team A",
+            "awayTeam": "Team B",
+            "winner": "Team A",
+            "homeScore": 2,
+            "awayScore": 1,
+            "competitionCode": "UEFA"
+        }
+    ]
+    ```
+
+### Create a New Match [POST]
++ Request (application/json, requires JWT)
+    + Headers
+        Authorization: Bearer <JWT Token>
+    + Body
+    ```json
+    {
+        "id": 123456,
+        "matchDate": "2025-09-15T18:00:00",
+        "homeTeam": "Team C",
+        "awayTeam": "Team D",
+        "winner": "Team D",
+        "homeScore": 1,
+        "awayScore": 2,
+        "competitionCode": "UEFA"
+    }
+    ```
++ Response 201 (application/json)
+    + Body
+    ```json
+    {
+        "message": "Match created successfully"
+    }
+    ```
+
+## Match Item [/api/matches/{match_id}]
+
++ Parameters
+    + match_id: 123456 (number) - ID of the match
+
+### Fetch a Specific Match [GET]
++ Response 200 (application/json)
+    + Body
+    ```json
+    {
+        "id": 123456,
+        "matchDate": "2025-09-14T19:30:00",
+        "homeTeam": "Team A",
+        "awayTeam": "Team B",
+        "winner": "Team A",
+        "homeScore": 2,
+        "awayScore": 1,
+        "competitionCode": "UEFA"
+    }
+    ```
+
+### Update a Match [PUT]
++ Request (application/json, requires JWT)
+    + Headers
+        Authorization: Bearer <JWT Token>
+    + Body
+    ```json
+    {
+        "matchDate": "2025-09-14T19:30:00",
+        "homeTeam": "Team A",
+        "awayTeam": "Team B",
+        "winner": "Team A",
+        "homeScore": 2,
+        "awayScore": 1,
+        "competitionCode": "UEFA"
+    }
+    ```
++ Response 200 (application/json)
+    + Body
+    ```json
+    {
+        "message": "Match updated successfully"
+    }
+    ```
+
+### Delete a Match [DELETE]
++ Request (requires JWT)
+    + Headers
+        Authorization: Bearer <JWT Token>
++ Response 200 (application/json)
+    + Body
+    ```json
+    {
+        "message": "Match deleted successfully"
+    }
+    ```
+
+# Group Users
+
+## Register User [/api/register]
+
+### Create New User [POST]
++ Request (application/json)
+    + Body
+    ```json
+    {
+        "username": "user1",
+        "password": "mypassword",
+        "role": "admin"
+    }
+    ```
++ Response 200 (application/json)
+    + Body
+    ```json
+    {
+        "message": "User registered successfully"
+    }
+    ```
+
+## Login [/api/login]
+
+### User Login [POST]
++ Request (application/json)
+    + Body
+    ```json
+    {
+        "username": "user1",
+        "password": "mypassword"
+    }
+    ```
++ Response 200 (application/json)
+    + Body
+    ```json
+    {
+        "access_token": "<JWT Token>"
+    }
+    ```
+
+# Data Structures
+
+## Match (object)
++ id: 1 (number)
++ matchDate: `2025-09-14T19:30:00` (string)
++ homeTeam: "Team A" (string)
++ awayTeam: "Team B" (string)
++ winner: "Team A" (string)
++ homeScore: 2 (number)
++ awayScore: 1 (number)
++ competitionCode: "UEFA" (string)
+
+## User (object)
++ id: 1 (number)
++ username: "user1" (string)
++ password: "mypassword" (string)
++ role: "admin" (string)
